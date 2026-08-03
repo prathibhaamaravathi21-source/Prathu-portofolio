@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avery Davis | {% block title %}Creative Portfolio{% endblock %}</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Avery Davis's vintage-themed creative portfolio showcase. Explore projects, certifications, skills, and achievements.">
+    <link rel="icon" type="image/png" href="/frontend/images/rose.png">
+    <link rel="stylesheet" href="/frontend/css/style.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <header class="header-nav" id="header-navigation">
+        <a href="/" class="logo">Avery<span>.</span>Davis</a>
+        <nav aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="/" class="{% if active_page == 'home' %}active{% endif %}" id="nav-home">Home</a></li>
+                <li><a href="/about" class="{% if active_page == 'about' %}active{% endif %}" id="nav-about">About</a></li>
+                <li><a href="/projects" class="{% if active_page == 'projects' %}active{% endif %}" id="nav-projects">Projects</a></li>
+                <li><a href="/skills" class="{% if active_page == 'skills' %}active{% endif %}" id="nav-skills">Skills</a></li>
+                <li><a href="/certification" class="{% if active_page == 'certification' %}active{% endif %}" id="nav-certs">Certifications</a></li>
+                <li><a href="/achievements" class="{% if active_page == 'achievements' %}active{% endif %}" id="nav-achievements">Achievements</a></li>
+                <li><a href="/contact" class="{% if active_page == 'contact' %}active{% endif %}" id="nav-contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="app-container" id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer" id="app-footer-info">
+        <p>&copy; 2026 Avery Davis. All Rights Reserved. Styled with a vintage digital layout.</p>
+    </footer>
+
+    <script src="/frontend/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
